@@ -2,6 +2,8 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import axios from "axios";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 export const useAuth = create(
   persist(
     (set) => ({
@@ -20,7 +22,7 @@ export const useAuth = create(
 
         try {
           set({ loading: true, error: null });
-          let res = await axios.post("http://localhost:4000/common-api/login", userCredObj, { withCredentials: true });
+          let res = await axios.post(`${API_URL}/common-api/login`, userCredObj, { withCredentials: true });
           
           set({
             loading: false,
@@ -44,7 +46,7 @@ export const useAuth = create(
       logout: async () => {
         try {
           set({ loading: true, error: null });
-          await axios.get("http://localhost:4000/common-api/logout", { withCredentials: true });
+          await axios.get(`${API_URL}/common-api/logout`, { withCredentials: true });
           localStorage.removeItem("user_activity"); // Clear activity on logout
           set({
             loading: false,
@@ -64,7 +66,7 @@ export const useAuth = create(
 
       checkAuth: async () => {
         try {
-          const res = await axios.get("http://localhost:4000/common-api/check-auth", { withCredentials: true });
+          const res = await axios.get(`${API_URL}/common-api/check-auth`, { withCredentials: true });
 
           set({
             currentUser: res.data.payload,
@@ -90,7 +92,7 @@ export const useAuth = create(
       updateProfilePic: async (formData) => {
         try {
           set({ loading: true, error: null });
-          const res = await axios.put("http://localhost:4000/common-api/update-profile-pic", formData, {
+          const res = await axios.put(`${API_URL}/common-api/update-profile-pic`, formData, {
             withCredentials: true,
             headers: {
               "Content-Type": "multipart/form-data",
